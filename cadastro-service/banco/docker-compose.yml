@@ -1,0 +1,13 @@
+services:
+  postgres:
+    build: .
+    image: cadastro-postgres:1.0
+    container_name: cadastro-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - cadastro-pgdata:/var/lib/postgresql/data
+
+volumes:
+  cadastro-pgdata:

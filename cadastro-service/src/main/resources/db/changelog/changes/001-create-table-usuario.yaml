@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-table-usuario
+      author: felipe
+      changes:
+        - createTable:
+            tableName: usuario
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: nome
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dia_aniversario
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: mes_aniversario
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: usuario
+            indexName: idx_usuario_aniversario
+            columns:
+              - column:
+                  name: mes_aniversario
+              - column:
+                  name: dia_aniversario

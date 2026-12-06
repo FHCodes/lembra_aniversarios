@@ -1,0 +1,104 @@
+### ---------- CADASTRAR ----------
+
+### Cadastro válido (espera 201)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "diaAniversario": 6,
+  "mesAniversario": 12
+}
+
+### Outro usuário, com aniversário em outra data (espera 201)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "João Souza",
+  "diaAniversario": 15,
+  "mesAniversario": 3
+}
+
+### Nome vazio (espera 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "",
+  "diaAniversario": 6,
+  "mesAniversario": 12
+}
+
+### Dia e mês fora do intervalo (espera 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "diaAniversario": 32,
+  "mesAniversario": 13
+}
+
+### Campos ausentes (espera 400)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Teste"
+}
+
+
+### ---------- ATUALIZAR ----------
+# Troque o 1 pelo id devolvido no cadastro
+
+### Atualização válida (espera 200)
+PUT http://localhost:8080/usuarios/1
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva Santos",
+  "diaAniversario": 7,
+  "mesAniversario": 12
+}
+
+### Id inexistente (espera 404)
+PUT http://localhost:8080/usuarios/9999
+Content-Type: application/json
+
+{
+  "nome": "Ninguém",
+  "diaAniversario": 1,
+  "mesAniversario": 1
+}
+
+### Dados inválidos (espera 400)
+PUT http://localhost:8080/usuarios/1
+Content-Type: application/json
+
+{
+  "nome": "",
+  "diaAniversario": 0,
+  "mesAniversario": 0
+}
+
+
+### ---------- ANIVERSARIANTES ----------
+
+### De hoje (espera 200)
+GET http://localhost:8080/usuarios/aniversariantes
+
+### De uma data específica (espera 200)
+GET http://localhost:8080/usuarios/aniversariantes?dia=6&mes=12
+
+### Data sem ninguém (espera 200 com lista vazia)
+GET http://localhost:8080/usuarios/aniversariantes?dia=31&mes=2
+
+
+### ---------- DELETAR ----------
+
+### Deletar (espera 204)
+DELETE http://localhost:8080/usuarios/1
+
+### Deletar de novo, já não existe (espera 404)
+DELETE http://localhost:8080/usuarios/1
