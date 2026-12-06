@@ -5,7 +5,7 @@ POST http://localhost:8080/usuarios
 Content-Type: application/json
 
 {
-  "nome": "Maria Silva",
+  "nome": "Putin Vladimir",
   "diaAniversario": 6,
   "mesAniversario": 12
 }
@@ -15,8 +15,8 @@ POST http://localhost:8080/usuarios
 Content-Type: application/json
 
 {
-  "nome": "João Souza",
-  "diaAniversario": 15,
+  "nome": "João Pinto",
+  "diaAniversario": 17,
   "mesAniversario": 3
 }
 
@@ -47,6 +47,12 @@ Content-Type: application/json
 {
   "nome": "Teste"
 }
+
+
+### ---------- LISTAR ----------
+
+### Listar todos os usuários (espera 200; lista vazia se não houver ninguém)
+GET http://localhost:8080/usuarios
 
 
 ### ---------- ATUALIZAR ----------

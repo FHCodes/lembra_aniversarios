@@ -1,6 +1,7 @@
 package com.cadastro.controller;
 
 import com.cadastro.dto.UsuarioRequest;
+import com.cadastro.dto.UsuarioResponse;
 import com.cadastro.entity.Usuario;
 import com.cadastro.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -32,6 +33,11 @@ public class CadastroController {
     public ResponseEntity<Usuario> cadastrar(@Valid @RequestBody UsuarioRequest request) {
         Usuario usuario = usuarioService.cadastrar(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuario); // 201
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UsuarioResponse>> listarTodos() {
+        return ResponseEntity.ok(usuarioService.listarTodos()); // 200
     }
 
     @PutMapping("/{id}")

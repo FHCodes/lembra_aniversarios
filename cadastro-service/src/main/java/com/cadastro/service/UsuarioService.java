@@ -1,6 +1,7 @@
 package com.cadastro.service;
 
 import com.cadastro.dto.UsuarioRequest;
+import com.cadastro.dto.UsuarioResponse;
 import com.cadastro.entity.Usuario;
 import com.cadastro.exception.UsuarioException;
 import com.cadastro.repository.UsuarioRepository;
@@ -29,6 +30,12 @@ public class UsuarioService {
         usuario.setDiaAniversario(request.diaAniversario());
         usuario.setMesAniversario(request.mesAniversario());
         return usuarioRepository.save(usuario);
+    }
+
+    public List<UsuarioResponse> listarTodos() {
+        return usuarioRepository.findAll().stream()
+                .map(UsuarioResponse::from)
+                .toList();
     }
 
     public void deletar(Long id) {
