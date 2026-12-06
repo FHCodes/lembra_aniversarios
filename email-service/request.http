@@ -1,0 +1,29 @@
+### Envio válido (espera 204)
+POST http://localhost:8080/emails
+Content-Type: application/json
+
+{
+  "to": "felipe_henriques@id.uff.br",
+  "subject": "Email de bom dia",
+  "text": "ola como vai vai se fuder."
+}
+
+### E-mail inválido (espera 400)
+POST http://localhost:8080/emails
+Content-Type: application/json
+
+{
+  "to": "isso-nao-e-um-email",
+  "subject": "Teste",
+  "text": "Corpo"
+}
+
+### Campos vazios (espera 400)
+POST http://localhost:8080/emails
+Content-Type: application/json
+
+{
+  "to": "",
+  "subject": "",
+  "text": ""
+}
