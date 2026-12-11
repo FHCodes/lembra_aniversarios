@@ -5,7 +5,7 @@ POST http://localhost:8080/usuarios
 Content-Type: application/json
 
 {
-  "nome": "Putin Vladimir",
+  "nome": "jinpink",
   "diaAniversario": 6,
   "mesAniversario": 12
 }
@@ -15,9 +15,9 @@ POST http://localhost:8080/usuarios
 Content-Type: application/json
 
 {
-  "nome": "João Pinto",
+  "nome": "sadan russen",
   "diaAniversario": 17,
-  "mesAniversario": 3
+  "mesAniversario": 5
 }
 
 ### Nome vazio (espera 400)
@@ -108,3 +108,8 @@ DELETE http://localhost:8080/usuarios/1
 
 ### Deletar de novo, já não existe (espera 404)
 DELETE http://localhost:8080/usuarios/1
+
+
+### ---------- NOTIFICAR ANIVERSARIANTES ----------
+### Notificar aniversariantes de hoje (espera 204)
+POST http://localhost:8080/usuarios/aniversariantes/notificar

@@ -35,6 +35,12 @@ public class CadastroController {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuario); // 201
     }
 
+    @PostMapping("/aniversariantes/notificar")
+    public ResponseEntity<Void> notificarAniversariantes() {
+        usuarioService.notificarAniversariantesDeHoje();
+        return ResponseEntity.noContent().build(); // 204
+    }
+
     @GetMapping
     public ResponseEntity<List<UsuarioResponse>> listarTodos() {
         return ResponseEntity.ok(usuarioService.listarTodos()); // 200

@@ -1,0 +1,109 @@
+<main class="container">
+  <header class="topo">
+    <h1>🎂 Lembra-Datas</h1>
+    <p>Cadastro de aniversariantes</p>
+  </header>
+
+  @if (mensagem(); as m) {
+    <div class="alerta" [class.erro]="m.tipo === 'erro'" role="status">{{ m.texto }}</div>
+  }
+
+  <section class="card">
+    <h2>{{ editandoId() === null ? 'Novo usuário' : 'Editar usuário' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+      <label class="campo grande">
+        Nome
+        <input type="text" formControlName="nome" placeholder="Ex.: Maria Silva" />
+        @if (form.controls.nome.touched && form.controls.nome.invalid) {
+          <small class="msg-erro">O nome é obrigatório</small>
+        }
+      </label>
+
+      <label class="campo">
+        Dia
+        <input type="number" formControlName="diaAniversario" min="1" max="31" placeholder="1-31" />
+        @if (form.controls.diaAniversario.touched && form.controls.diaAniversario.invalid) {
+          <small class="msg-erro">Dia entre 1 e 31</small>
+        }
+      </label>
+
+      <label class="campo">
+        Mês
+        <select formControlName="mesAniversario">
+          <option [ngValue]="null" disabled>Selecione</option>
+          @for (nome of meses; track $index) {
+            <option [ngValue]="$index + 1">{{ nome }}</option>
+          }
+        </select>
+        @if (form.controls.mesAniversario.touched && form.controls.mesAniversario.invalid) {
+          <small class="msg-erro">Mês obrigatório</small>
+        }
+      </label>
+
+      <div class="acoes">
+        <button type="submit" class="primario">{{ editandoId() === null ? 'Cadastrar' : 'Salvar' }}</button>
+        @if (editandoId() !== null) {
+          <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="cabecalho-lista">
+      <h2>{{ filtroAtivo() ? 'Aniversariantes' : 'Todos os usuários' }}</h2>
+      <button type="button" class="secundario" (click)="notificar()">🔔 Notificar aniversariantes de hoje</button>
+    </div>
+
+    <form [formGroup]="filtro" (ngSubmit)="filtrar()" class="filtro">
+      <label class="campo">
+        Dia
+        <input type="number" formControlName="dia" min="1" max="31" placeholder="Todos" />
+      </label>
+      <label class="campo">
+        Mês
+        <select formControlName="mes">
+          <option [ngValue]="null">Todos</option>
+          @for (nome of meses; track $index) {
+            <option [ngValue]="$index + 1">{{ nome }}</option>
+          }
+        </select>
+      </label>
+      <div class="acoes">
+        <button type="submit" class="primario">Filtrar</button>
+        <button type="button" class="secundario" (click)="aniversariantesDeHoje()">Hoje</button>
+        @if (filtroAtivo()) {
+          <button type="button" class="secundario" (click)="limparFiltro()">Limpar</button>
+        }
+      </div>
+    </form>
+
+    @if (carregando()) {
+      <p class="vazio">Carregando...</p>
+    } @else if (usuarios().length === 0) {
+      <p class="vazio">Nenhum usuário encontrado.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Aniversário</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of usuarios(); track u.id) {
+            <tr>
+              <td>{{ u.nome }}</td>
+              <td>{{ data(u) }} <span class="mes">({{ nomeMes(u.mesAniversario) }})</span></td>
+              <td class="col-acoes">
+                <button type="button" class="link" (click)="editar(u)">Editar</button>
+                <button type="button" class="link perigo" (click)="excluir(u)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>
